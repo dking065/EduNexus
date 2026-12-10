@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduNexus | Smart College Management</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- LOGIN -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-card">
+            <div class="login-logo">✦</div>
+            <h1>Edu<span>Nexus</span></h1>
+            <p class="login-label">SMART CAMPUS MANAGEMENT</p>
+
+            <h2>Welcome Back!</h2>
+            <p class="login-subtitle">Sign in to your administrator account</p>
+
+            <form id="loginForm">
+                <label>Email Address</label>
+                <input type="email" id="loginEmail" placeholder="admin@edunexus.com" required>
+
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter password" required>
+
+                <button class="primary-btn full-btn">Login to Dashboard →</button>
+                <p id="loginError"></p>
+            </form>
+            <small>© 2026 EduNexus | Secure Admin Portal</small>
+        </div>
+    </div>
+
+    <div class="app" style="display:none">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">✦</div>
+                <div>
+                    <h2>EduNexus</h2>
+                    <small>SMART CAMPUS</small>
+                </div>
+            </div>
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <nav>
+                <a class="nav-link active" data-page="dashboard">▦ Dashboard</a>
+                <a class="nav-link" data-page="students">♙ Students</a>
+                <a class="nav-link" data-page="faculty">♧ Faculty</a>
+                <a class="nav-link" data-page="attendance">◷ Attendance</a>
+                <a class="nav-link" data-page="fees">₹ Fees Management</a>
+                <a class="nav-link" data-page="notices">♢ Notice Board</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="profile-mini">
+                    <div class="avatar">AD</div>
+                    <div>
+                        <strong>Admin Portal</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+                <button class="logout" id="logoutBtn">↪ Logout</button>
+            </div>
+        </aside>
+
+        <!-- MAIN -->
+        <main class="main">
+
+            <header class="topbar">
+                <div>
+                    <small class="breadcrumb">EDUNEXUS / CAMPUS</small>
+                    <h2 id="pageTitle">Dashboard Overview</h2>
+                </div>
+                <div class="top-actions">
+                    <span class="live">● LIVE SYSTEM</span>
+                    <button class="theme-btn" id="themeBtn">☾</button>
+                    <div class="avatar">AD</div>
+                </div>
+            </header>
+
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="page active-page">
+                <div class="welcome">
+                    <div>
+                        <span class="tag">✦ CAMPUS INTELLIGENCE</span>
+                        <h1>Welcome Back, <span>Admin!</span></h1>
+                        <p>Manage your campus with intelligent digital tools.</p>
+                        <button class="primary-btn" data-goto="students">Manage Students →</button>
+                    </div>
+                    <div class="welcome-art">🎓</div>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-top">Total Students <b>♙</b></div>
+                        <h2 id="totalStudents">0</h2>
+                        <small class="positive">Live database records</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top">Faculty Members <b>♧</b></div>
+                        <h2 id="totalFaculty">0</h2>
+                        <small class="positive">Academic staff</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top">Courses <b>▤</b></div>
+                        <h2 id="totalCourses">0</h2>
+                        <small class="positive">Active programs</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-top">Attendance <b>◷</b></div>
+                        <h2 id="attendanceRate">0%</h2>
+                        <small class="positive">Recorded attendance</small>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Campus Analytics</h3>
+                                <small>Enrollment overview</small>
+                            </div>
+                            <span class="tag">LIVE</span>
+                        </div>
+                        <canvas id="studentChart"></canvas>
+                    </div>
+                    <div class="panel">
+                        <h3>Campus Information</h3>
+                        <p class="muted">Your management portal is connected to MongoDB.</p>
+                        <div class="activity-list">
+                            <div class="activity"><span>🟢</span>
+                                <div><b>Backend Connected</b><small>Node.js and Express</small></div>
+                            </div>
+                            <div class="activity"><span>☁️</span>
+                                <div><b>Database Connected</b><small>MongoDB Database</small></div>
+                            </div>
+                            <div class="activity"><span>🔐</span>
+                                <div><b>Admin Authenticated</b><small>Secure Login Session</small></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Recent Students</h3><small>Latest student records</small>
+                        </div>
+                        <button class="text-btn" data-goto="students">View All →</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>NAME</th>
+                                    <th>ROLL NO.</th>
+                                    <th>COURSE</th>
+                                    <th>STATUS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentStudents"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STUDENTS -->
+            <section id="students" class="page">
+                <div class="section-head">
+                    <div>
+                        <h2>Student Directory</h2>
+                        <p>Manage registered students.</p>
+                    </div>
+                    <button class="primary-btn" id="openStudentModal">+ Add Student</button>
+                </div>
+                <input class="search" id="studentSearch" placeholder="⌕ Search student, roll number or course...">
+                <div class="panel table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>NAME</th>
+                                <th>ROLL NO.</th>
+                                <th>EMAIL</th>
+                                <th>COURSE</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTable"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- FACULTY -->
+            <section id="faculty" class="page">
+                <div class="section-head">
+                    <div>
+                        <h2>Faculty Directory</h2>
+                        <p>Manage academic staff.</p>
+                    </div>
+                    <button class="primary-btn" id="addFacultyBtn">+ Add Faculty</button>
+                </div>
+                <div class="faculty-grid" id="facultyGrid"></div>
+            </section>
+
+            <!-- ATTENDANCE -->
+            <section id="attendance" class="page">
+                <div class="section-head">
+                    <div>
+                        <h2>Attendance Center</h2>
+                        <p>Record daily student attendance.</p>
+                    </div>
+                    <button class="primary-btn" id="saveAttendanceBtn">Save Attendance</button>
+                </div>
+                <div class="panel">
+                    <h3>Today's Attendance</h3>
+                    <input type="date" id="attendanceDate">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>STUDENT</th>
+                                    <th>ROLL NO.</th>
+                                    <th>STATUS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendanceTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FEES -->
+            <section id="fees" class="page">
+                <div class="section-head">
+                    <div>
+                        <h2>Fee Management</h2>
+                        <p>Monitor student fee payments.</p>
+                    </div>
+                </div>
+                <div class="stats">
+                    <div class="stat-card"><span>Total Fees Collected</span>
+                        <h2 id="collected">₹0</h2>
+                    </div>
+                    <div class="stat-card"><span>Pending Payments</span>
+                        <h2 id="pending">₹0</h2>
+                    </div>
+                </div>
+                <div class="panel table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>STUDENT</th>
+                                <th>AMOUNT</th>
+                                <th>STATUS</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="feesTable"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- NOTICES -->
+            <section id="notices" class="page">
+                <div class="section-head">
+                    <div>
+                        <h2>Campus Notice Board</h2>
+                        <p>College announcements and updates.</p>
+                    </div>
+                    <button class="primary-btn" id="addNoticeBtn">+ New Notice</button>
+                </div>
+                <div class="notice-grid" id="noticeGrid"></div>
+            </section>
+
+            <footer>
+                <span>© 2026 EduNexus | College Management System</span>
+                <span>Powered by Node.js & MongoDB ✦</span>
+            </footer>
+        </main>
+    </div>
+
+    <!-- STUDENT MODAL -->
+    <div class="modal" id="studentModal">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h2>Add New Student</h2>
+                <button data-close="studentModal">✕</button>
+            </div>
+            <form id="studentForm">
+                <label>Full Name</label>
+                <input id="sName" required maxlength="80">
+                <label>Roll Number</label>
+                <input id="sRoll" required maxlength="30">
+                <label>Email Address</label>
+                <input id="sEmail" type="email" required maxlength="120">
+                <label>Course</label>
+                <select id="sCourse">
+                    <option>BCA</option>
+                    <option>B.Tech</option>
+                    <option>MCA</option>
+                    <option>BBA</option>
+                    <option>B.Sc</option>
+                </select>
+                <button class="primary-btn full-btn">Save Student</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
